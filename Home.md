@@ -64,7 +64,7 @@ Si dichiara l'utilizzo del modello di linguaggio **Gemini / ChatGPT** in veste d
 
 ### Interventi e debugging mirati:
 *   **Isolamento Grafico dei Componenti Swing:** L'AI ha fornito supporto nell'analisi del ciclo di disegno (`paintComponent`) e nella gestione delle opacità dei contenitori. Questo ha permesso di risolvere un bug critico di sovrapposizione visiva, in cui le stringhe testuali renderizzate dal `BattleLogPanel` si sdoppiavano graficamente invadendo i pixel occupati dalle `JProgressBar` superiori. Il problema è stato risolto strutturando pannelli contenitori a sfondo solido opaco per fare da schermo protettivo.
-*   **Aggiramento dei Limiti Polimorfici di Gson:** Poiché `GameCharacter` è una classe astratta, la deserializzazione nativa di Gson non era in grado di determinare quale classe concreta istanziare dal file JSON. L'AI ha cooperato alla progettazione di un DTO strutturato a 10 parametri (`GameSaveData`) che memorizza i tipi sotto forma di stringhe primitive, lasciando alla `CharacterFactory` il compito di ricostruire l'oggetto polimorfico corretto a runtime.
+
 *   **Gestione dell'Asincronia di Inizializzazione:** Supporto nell'identificazione di un'eccezione `NullPointerException` causata dalla chiamata prematura del metodo `aggiornaStatoView()` dal controller prima che il thread grafico avesse istanziato le barre della salute, risolta introducendo blocchi di verifica condizionale di sicurezza.
 
 Tutto il codice derivato da queste sessioni di debugging è stato **esaminato, compreso e validato personalmente** dall'autore, che ne detiene la totale responsabilità didattica e applicativa.
