@@ -30,6 +30,7 @@ Il progetto è suddiviso in quattro pacchetti principali per garantire la separa
 ### Pacchetto `view` (Componenti Grafici Java Swing)
 *   **`GameWindow`**: Estende l'interfaccia grafica definendo il posizionamento geometrico (tramite `BorderLayout` e `GridLayout`) dei pannelli e delle barre di salute. Include controlli condizionali di tipo *early-exit* nei metodi di aggiornamento per intercettare chiamate asincrone del controller ed evitare eccezioni di tipo `NullPointerException` all'avvio.
 *   **`BattleLogPanel`**: Pannello customizzato che si comporta come un terminale grafico isolato, impedendo la sovrapposizione visiva delle stringhe testuali di log con i componenti grafici adiacenti.
+*   **`ViewFonts`**: Classe di utilità finalizzata al recupero dinamico dei font di sistema. Esegue una scansione dei vettori tipografici della macchina ospite e seleziona la famiglia corretta in grado di effettuare il rendering delle emoji ad alta risoluzione senza produrre glifi mancanti o errori visivi.
 
 ---
 
@@ -63,9 +64,11 @@ L'applicazione segue i principi dell'architettura estensibile, permettendo modif
 Si dichiara l'utilizzo del modello di linguaggio **Gemini / ChatGPT** in veste di assistente tecnico alla programmazione. L'utilizzo dello strumento si è focalizzato sulla risoluzione di vincoli grafici e anomalie di runtime specifiche della tecnologia Java Swing e della libreria Gson.
 
 ### Interventi e debugging mirati:
-*   **Isolamento Grafico dei Componenti Swing:** L'AI ha fornito supporto nell'analisi del ciclo di disegno (`paintComponent`) e nella gestione delle opacità dei contenitori. Questo ha permesso di risolvere un bug critico di sovrapposizione visiva, in cui le stringhe testuali renderizzate dal `BattleLogPanel` si sdoppiavano graficamente invadendo i pixel occupati dalle `JProgressBar` superiori. Il problema è stato risolto strutturando pannelli contenitori a sfondo solido opaco per fare da schermo protettivo.
+*   **Isolamento Grafico dei Componenti Swing:** L'AI ha fornito supporto nell'analisi del ciclo di disegno (`paintComponent`) e nella gestione delle opacità dei contenitori. Questo ha permesso di risolvere un bug critico di sovrapposizione visiva, in cui le stringhe testuali renderizzate dal `BattleLogPanel` si sdoppiavano graficamente invadendo i pixel occupati dalle `JProgressBar` superiori. Il problema è stato risolto strutturando pannelli contenitori a sfondo solido opaco per fare da schermo protettivo. 
 
 *   **Gestione dell'Asincronia di Inizializzazione:** Supporto nell'identificazione di un'eccezione `NullPointerException` causata dalla chiamata prematura del metodo `aggiornaStatoView()` dal controller prima che il thread grafico avesse istanziato le barre della salute, risolta introducendo blocchi di verifica condizionale di sicurezza.
+
+* **Risoluzione anomalie di rendering cross-platform:** Durante i test su macchine diverse, le emoji dei personaggi risultavano corrotte o invisibili a causa di glifi mancanti nei sistemi operativi. Su consiglio dell'AI, il problema è stato risolto introducendo la classe `ViewFonts`, che rileva a runtime e applica i font emoji nativi del sistema (es. Segoe UI Emoji o Apple Color Emoji), garantendo la totale portabilità visiva dell'interfaccia.
 
 Tutto il codice derivato da queste sessioni di debugging è stato **esaminato, compreso e validato personalmente** dall'autore, che ne detiene la totale responsabilità didattica e applicativa.
 
