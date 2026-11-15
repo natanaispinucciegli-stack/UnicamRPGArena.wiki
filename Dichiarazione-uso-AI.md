@@ -19,7 +19,7 @@ Nella prima versione l'AI è stata usata come assistente tecnico per risolvere p
 
 ## Fase 2 – Revisione e refactoring (Claude)
 
-Nella fase finale è stato chiesto a Claude di confrontare il progetto con la specifica d'esame e con i principi SOLID e di correggere i problemi trovati.
+Nella fase finale è stato chiesto a Claude di fare una piccola revisione sul codice.
 
 ### Revisione
 Sono stati individuati:
@@ -28,7 +28,7 @@ Sono stati individuati:
 - problemi di progettazione (finestre di dialogo Swing nel controller, dipendenze da classi concrete, factory con `switch`, cura implementata come danno negativo, generatore casuale statico non testabile, codice non usato).
 
 ### Refactoring
-L'AI ha proposto e scritto la nuova struttura:
+L'AI ha proposto la nuova struttura:
 - modello indipendente dall'interfaccia (`GameSession`, `GameEvent`, `GameRules`, `Campaign`);
 - contratto `GameView` / `GameActions` / `TurnScheduler` per separare il controller da Swing;
 - `AttackResult` e `Dice` iniettabile nelle strategie;
@@ -39,7 +39,7 @@ L'AI ha proposto e scritto la nuova struttura:
 Sono state mantenute le idee di gioco originali dell'autore: classi, statistiche, formule di danno, dialoghi, livelli, slot di salvataggio, tema grafico.
 
 ### Test e documentazione
-L'AI ha scritto i test JUnit 5 (48 casi) con le classi di supporto deterministiche (`FixedDice`, `ScriptedGameView`, `InMemorySaveRepository`, `TestCharacters`) e ha redatto il README e queste pagine Wiki.
+L'AI ha scritto i test JUnit 5 con le classi di supporto deterministiche (`FixedDice`, `ScriptedGameView`, `InMemorySaveRepository`, `TestCharacters`) e ha redatto il README e queste pagine Wiki.
 
 ## Parti realizzate dall'autore
 - Idea del gioco, scelta delle classi di personaggio, dei nemici e dei livelli.
